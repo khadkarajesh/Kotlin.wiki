@@ -1,5 +1,7 @@
 Hello world to Kotlin
 
 ```kotlin 
-   print("hello world")
+   fun main(args: Array<String>) {
+    print("hello world")
+   }
 ```
