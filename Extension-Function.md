@@ -104,6 +104,9 @@ fun MySingleton.Companion.subtract() {
 }
 uses:
 MySingleton.subtract()
+
+Limitation:
+To add the extension function in singleton class it must have companion object.
 ```
 
 # Under the hood of Extension Functions
@@ -145,7 +148,11 @@ Under the hood its static class which passes receiver as object in ``` add(@NotN
 ```
 Extensions do not actually modify classes they extend. By defining an extension, you do not insert new members into a class, but merely make new functions callable with the dot-notation on variables of this type.
 
-We would like to emphasize that extension functions are dispatched statically, i.e. they are not virtual by receiver type. This means that the extension function being called is determined by the type of the expression on which the function is invoked, not by the type of the result of evaluating that expression at runtime.
+We would like to emphasize that extension functions are dispatched statically, i.e. they are not virtual by receiver type. This means that the extension function is called is determined by the type of the expression on which the function is invoked, not by the type of the result of evaluating that expression at runtime.
 ```
+Resources
+* https://android.jlelse.eu/the-ugly-truth-about-extension-functions-in-kotlin-486ec49824f4
+* https://kotlinlang.org/docs/reference/extensions.html
+
 
 
