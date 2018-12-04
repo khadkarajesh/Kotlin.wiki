@@ -51,9 +51,9 @@ sharedPreferences.edit {
 
 // Extension function
 fun SharedPreferences.edit(a: SharedPreferences.Editor.() -> Unit) {
-val editor = edit()
-editor.a()
-editor.apply()
+    val editor = edit()
+    editor.a()
+    editor.apply()
 }
 
 
