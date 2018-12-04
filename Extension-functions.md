@@ -62,3 +62,16 @@ fun main(args: Array<String>) {
 ``` 
 Output: extended function
 ```
+
+### Case 2: Add extension function in Singleton class
+```
+class MySingleton {
+    companion object{}
+}
+
+fun MySingleton.Companion.subtract() {
+    print("singleton subtract")
+}
+uses:
+MySingleton.subtract()
+```
