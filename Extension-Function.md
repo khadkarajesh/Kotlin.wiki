@@ -28,8 +28,9 @@ abstract class Context{
   }
 }
 ```
-Extensions functions can be declared by adding prefix of class name as ```Context.isNetworkStatusAvailable()```.  
-If you need to add the extension functions in Activity class you can declare functions as ```Activity.yourFunc()```.
+Extensions functions can be declared by adding prefix of class name as ```Context.isNetworkStatusAvailable()```.
+  
+Suppose you want to add the extension functions in Activity class you can declare functions as ```Activity.yourFunc()```.
 
 You can explore some useful extension functions used in the android projects over [here](https://github.com/rajeshkumarkhadka/Kotlin/tree/master/app/src/main/java/com/example/kotlin/extensions). 
 
