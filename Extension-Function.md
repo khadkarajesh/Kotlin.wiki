@@ -76,3 +76,5 @@ fun MySingleton.Companion.subtract() {
 uses:
 MySingleton.subtract()
 ```
+
+Underthe 
