@@ -32,6 +32,29 @@ Extensions functions can be declared by adding prefix of class name as ```Contex
   
 Suppose you want to add the extension functions in Activity class you can declare functions as ```Activity.yourFunc()```.
 
+Let's have a closer look on over extension function in android development
+```
+//without using extension functions
+        val editor = getSharedPreferences("my_pref", Context.MODE_PRIVATE).edit()
+        editor.putString("name", "rajesh")
+        editor.putInt("age", 21)
+        editor.apply()
+
+//using extension function
+        sharedPreferences.edit {
+            putString("name", "rajesh")
+            putInt("age", 21)
+        }
+// Extension function
+fun SharedPreferences.edit(a: SharedPreferences.Editor.() -> Unit) {
+    val editor = edit()
+    editor.a()
+    editor.apply()
+}
+// Extension property
+val ContextWrapper.sharedPreferences get() = getSharedPreferences("my_pref", Context.MODE_PRIVATE)
+```
+
 You can explore some useful extension functions used in the android projects over [here](https://github.com/rajeshkumarkhadka/Kotlin/tree/master/app/src/main/java/com/example/kotlin/extensions). 
 
 ## Scenarios:
