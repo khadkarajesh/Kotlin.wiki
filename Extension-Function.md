@@ -77,4 +77,46 @@ uses:
 MySingleton.subtract()
 ```
 
-Underthe 
+# Under the hood of Extension Functions
+``` 
+fun main(args: Array<String>) {
+    var a = A()
+    print(a.add(2,3))
+}
+
+fun A.add(a: Int, b: Int): Int {
+    sum = a + b
+    return sum
+}
+
+open class A {
+    var sum = 0
+}
+```
+Kotlin compiler compiles into bytecode which is executable by the JVM. let's have a look at the internal class of MainKt.class.
+```
+public final class MainKt
+{
+    public static final void main(@NotNull final String[] args) {
+        Intrinsics.checkParameterIsNotNull(args, "args");
+        final A a = new A();
+        System.out.print(add(a, 2, 3));
+    }
+    
+    public static final int add(@NotNull final A $receiver, final int a, final int b) {
+        Intrinsics.checkParameterIsNotNull($receiver, "receiver$0");
+        $receiver.setSum(a + b);
+        return $receiver.getSum();
+    }
+}
+```
+Under the hood its static class which passes receiver as object in ``` add(@NotNull final A $receiver, final int a, final int b) ``` functions.
+
+**As per Kotlin official documentation**
+```
+Extensions do not actually modify classes they extend. By defining an extension, you do not insert new members into a class, but merely make new functions callable with the dot-notation on variables of this type.
+
+We would like to emphasize that extension functions are dispatched statically, i.e. they are not virtual by receiver type. This means that the extension function being called is determined by the type of the expression on which the function is invoked, not by the type of the result of evaluating that expression at runtime.
+```
+
+
