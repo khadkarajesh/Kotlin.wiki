@@ -40,17 +40,23 @@ editor.putString("name", "rajesh")
 editor.putInt("age", 21)
 editor.apply()
 
+
+
 //using extension function
 sharedPreferences.edit {
        putString("name", "rajesh")
        putInt("age", 21)
 }
+
+
 // Extension function
 fun SharedPreferences.edit(a: SharedPreferences.Editor.() -> Unit) {
 val editor = edit()
 editor.a()
 editor.apply()
 }
+
+
 // Extension property
 val ContextWrapper.sharedPreferences get() = getSharedPreferences("my_pref", Context.MODE_PRIVATE)
 ```
