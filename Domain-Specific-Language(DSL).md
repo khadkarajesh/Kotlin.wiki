@@ -31,7 +31,7 @@ release {
     uploadApkToPlayStore()
 }
 ```
-If you look into the function ```kotlin fun release(handler: ReleaseHandler.() -> Unit) ``` we have lamda expression as input parameter which is extension function of the ReleaseHandler. If you define function as extension function we can access member variable and function. You can read more about the [extension function](https://github.com/rajeshkumarkhadka/Kotlin/wiki/Extension-Function).
+If you look into the function ```kotlin fun release(handler: ReleaseHandler.() -> Unit) ``` we have lamda expression as input parameter which is extension function of the ReleaseHandler. If you define function as extension function we can add manupulation over member variable and function. You can read more about the [extension function](https://github.com/rajeshkumarkhadka/Kotlin/wiki/Extension-Function).
 
 we have directly called the ```kotlin release ``` function because of [operator function](https://github.com/rajeshkumarkhadka/Kotlin/wiki/Kotlin's-invoke-Operator-function) function
 
