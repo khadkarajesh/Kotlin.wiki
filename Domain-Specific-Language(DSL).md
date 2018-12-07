@@ -12,7 +12,7 @@ Let's create a DSL to release an application to the playstore.
 
 ``` kotlin
 class ReleaseHandler {
-    var int: versionCode = 1
+    var versionCode = 1
     fun incrementBuildNumber() {
         versionCode++
     }
