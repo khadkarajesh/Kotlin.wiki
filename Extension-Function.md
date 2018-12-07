@@ -13,7 +13,7 @@ fun Context.isNetworkStatusAvailable(): Boolean {
 
 ```
 ``` isNetworkStatusAvailable() ``` is extension functions of Context class. It's like adding functions in Context class as:
-```
+```kotlin
 abstract class Context{
   fun Context.isNetworkStatusAvailable(): Boolean {
     val connectivityManager = this
@@ -33,7 +33,7 @@ Extensions functions can be declared by adding prefix of class name as ```Contex
 Suppose you want to add the extension functions in Activity class you can declare functions as ```Activity.yourFunc()```.
 
 Let's have a closer look at extension function in android development
-```
+```kotlin
 //without using extension functions
 val editor = getSharedPreferences("my_pref", Context.MODE_PRIVATE).edit()
 editor.putString("name", "rajesh")
@@ -65,7 +65,7 @@ You can explore some useful extension functions used in the android projects ove
 
 ## Scenarios:
 ### Case 1:
-```
+```kotlin
 open class A {
     fun add(a: Int, b: Int): Int {
         print("member function")
@@ -81,7 +81,7 @@ class C : A() {
 }
 ```
 
-``` 
+```kotlin
 fun main(args: Array<String>) {
     var a = C()
     a.add(4, 6)
@@ -89,12 +89,12 @@ fun main(args: Array<String>) {
 ```
 **which function will be executed extended or member?**
 * Priority will be the member functions.
-``` 
+```kotlin
 Output: extended function
 ```
 
 ### Case 2: Add extension function in Singleton class
-```
+```kotlin
 class MySingleton {
     companion object{}
 }
@@ -110,7 +110,7 @@ To add the extension function in singleton class it must have companion object.
 ```
 
 # Under the hood of Extension Functions
-``` 
+```kotlin 
 fun main(args: Array<String>) {
     var a = A()
     print(a.add(2,3))
@@ -126,7 +126,7 @@ open class A {
 }
 ```
 Kotlin compiler compiles into bytecode which is executable by the JVM. let's have a look at the internal class of MainKt.class.
-```
+```kotlin
 public final class MainKt
 {
     public static final void main(@NotNull final String[] args) {
