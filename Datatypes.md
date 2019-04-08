@@ -12,8 +12,8 @@ Data type which directly contains value: byte, short, int, long, float, double, 
 | double     |Represents a double-precision 64-bit IEEE 754 floating point number.On the JVM, non-nullable values of this type are represented as values of the primitive type `double`.| 2.1f, -8f, 0f     |8| 	+- 10^-324|  +- 10^308|
 
 ### Non-Primitive Data Type
-Data type which holds reference of the object which has located on the heap. It doesn't holds directly the value rather addresses of the value located in heap.
-Not-Primitivate Data type are classes : Integer, String, Double etc.
+Data type which holds the reference of the object which was located on the heap. It doesn't hold directly the value rather addresses of the value located in heap.
+Not-Primitive Data type is classes: Integer, String, Double, etc.
 
 ## Memory Allocation of Primitive and Non-primitive Data Type
 https://www.scientecheasy.com/2018/06/memory-allocation-primitive-nonprimitive.html
@@ -28,4 +28,21 @@ https://www.scientecheasy.com/2018/06/memory-allocation-primitive-nonprimitive.h
 | double| Double |
 | float| Float |
 | short| Short|
+
+## Widening and Narrowing
+### Widening
+Small primitive data type value is automatically transformed in wider primitive data type. int -> long, short -> int etc.
+```kotlin
+     var b: Short = 32323
+     var c: Int = 234324234
+     c = b.toInt()
+```
+### Narrowing
+casting wider primitive type value to a smaller primitive type value.
+```kotlin
+    var a: Byte = 127
+    var b: Short = 32323
+    a = b.toByte()
+```
+
 
